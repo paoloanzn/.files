@@ -21,6 +21,9 @@ set ruler
 " Enable mouse support.
 set mouse=a
 
+" Automatic indentation.
+filetype plugin indent on
+
 " Choose regexp engine automatically.
 " NOTE: If not set to `0` (means `choose the engine automaticially`) Typescript syntax highlighting may crash the editor.
 set regexpengine=0
