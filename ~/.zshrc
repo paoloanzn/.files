@@ -26,6 +26,10 @@ alias python="python3"
 alias gl="git log"
 alias gs="git status"
 
+# `npm` aliases
+# See all globally installed npm packages
+alias npml="npm list -g --depth=0 --json"
+
 # Start and attach to a new tmux session or attach to an existing one.
 # This will always open tmux by default, without leaving orphan sessions.
 
