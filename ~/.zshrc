@@ -22,6 +22,10 @@ alias claude-d="claude --dangerously-skip-permissions"
 # Make sure `python` is mapped to `python3`.
 alias python="python3"
 
+# `git` aliases
+alias gl="git log"
+alias gs="git status"
+
 # Start and attach to a new tmux session or attach to an existing one.
 # This will always open tmux by default, without leaving orphan sessions.
 
@@ -148,6 +152,22 @@ rssh-authorize() {
 unlock-gpg() {
     export GPG_TTY=$(tty)
     echo "test" | gpg --clearsign
+}
+
+# Automatically delete the local copy of merged branches.
+git-delete-merged-branches() {
+    git checkout main || return 1
+    git fetch --prune origin || return 1
+
+    # Squash-and-merge: delete branches whose remote branch is gone
+    git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads \
+        | awk '$2 == "[gone]" {print $1}' \
+        | while read -r branch; do git branch -D "$branch"; done
+
+    # Normal merges: delete branches already merged into main
+    git branch --merged main --format='%(refname:short)' \
+        | grep -vx 'main' \
+        | while read -r branch; do git branch -d "$branch"; done
 }
 
 # TAB complete system init.
