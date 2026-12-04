@@ -221,6 +221,7 @@
 (line-numbers-for-mode tide-lang-mode)
 (line-numbers-for-mode svelte-mode)
 (line-numbers-for-mode zig-mode)
+(line-numbers-for-mode uir-mode)
 
 ;; Packages
 
@@ -488,6 +489,10 @@ git clone https://github.com/gaoDean/org-remoteimg.git \
 (add-hook 'rust-mode-hook
           (lambda () (setq indent-tabs-mode nil)))
 
+;; Bison-mode -- Install
+
+(install-pkg 'bison-mode)
+
 ;; Zig-mode -- Install
 
 (install-pkg 'zig-mode)
@@ -506,6 +511,10 @@ git clone https://github.com/gaoDean/org-remoteimg.git \
   (add-to-list 'load-path (expand-file-name "emacs" dir)))
 
 (require 'tide-lang-mode)
+
+;; UIR mode -- Install
+
+(install-pkg 'uir-mode "https://github.com/paoloanzn/uir-highlight.git")
 
 ;; Typescript mode -- Install
 
