@@ -182,4 +182,4 @@ autoload -Uz compinit && compinit -C
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # Custom prompt.
-PROMPT='%n@%m %F{10}%1~%f %# '
+PROMPT='%n@%m %F{15}%1~%f %# '
