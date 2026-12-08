@@ -5,7 +5,7 @@ local OS_TYPE=$(uname)
 # Alias definitions.
 # `ls` aliases.
 alias ls="ls -lhG"
-alias la= "ls -a"
+alias la="ls -a"
 
 if [[ "$OS_TYPE" == "Linux" ]]; then
   alias ls="ls -lh --color=auto"  
@@ -42,6 +42,52 @@ fi
 # Get process from full-format `ps` snapshot.
 peg() {
   ps -ef | grep $1
+}
+
+if [[ "$OS_TYPE" == "Darwin" ]]; then
+# URL-encode a string (UTF-8 safe).
+  _urlencode() {
+      setopt localoptions nomultibyte
+      local s=$1 out="" c i
+      for (( i = 1; i <= ${#s}; i++ )); do
+          c=${s[i]}
+          case $c in
+              [a-zA-Z0-9.~_-]) out+=$c ;;
+              *) out+=$(printf '%%%02X' "'$c") ;;
+          esac
+      done
+      print -r -- $out
+  }
+  
+  # Open a URL, or a Google search with -s, in the default browser.
+  google() {
+      if [[ $1 == -s ]]; then
+          shift
+          (( $# )) || { echo "Usage: google -s QUERY" >&2; return 2; }
+          open "https://www.google.com/search?q=$(_urlencode "$*")"
+      elif (( $# == 1 )); then
+          local url=$1
+          [[ $url == *://* ]] || url="https://$url"
+          open "$url"
+      else
+          echo "Usage: google URL | google -s QUERY" >&2
+          return 2
+      fi
+  }
+fi
+
+# Copy `find-grep` Emacs interactive command.
+find-grep() {
+  if [ $# -lt 1 ] || [ -z "$1" ]; then
+      echo "Usage: find-grep PATTERN [DIR...]" >&2
+      return 2
+  fi
+  local pattern=$1
+  shift
+  [ $# -eq 0 ] && set -- .
+  grep -rnHI --color=auto \
+          --exclude-dir=.git --exclude-dir=node_modules \
+          -e "$pattern" -- "$@"
 }
 
 # Use `prettier` from the CLI when installed through VS-Code.
