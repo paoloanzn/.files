@@ -49,6 +49,7 @@
 
 ;; Install custom themes from MELPA
 (install-pkg 'solarized-theme)
+(install-pkg 'vscode-dark-plus-theme)
 
 ;; Load custom themes from `~/.emacs.d/themes/`
 (add-to-list 'custom-theme-load-path (expand-file-name "themes" user-emacs-directory))
@@ -222,6 +223,7 @@
 (line-numbers-for-mode svelte-mode)
 (line-numbers-for-mode zig-mode)
 (line-numbers-for-mode uir-mode)
+(line-numbers-for-mode lua-mode)
 
 ;; Packages
 
@@ -488,6 +490,10 @@ git clone https://github.com/gaoDean/org-remoteimg.git \
 
 (add-hook 'rust-mode-hook
           (lambda () (setq indent-tabs-mode nil)))
+
+;; Lua-mode -- Install
+
+(install-pkg 'lua-mode)
 
 ;; Bison-mode -- Install
 

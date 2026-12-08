@@ -4,7 +4,9 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("f7f98d620ddcbd718f95b7400f7dd0e505150718913cfa95fffb37cbffaab063"
+   '("7fea145741b3ca719ae45e6533ad1f49b2a43bf199d9afaee5b6135fd9e6f9b8"
+     "94f0b3a895b463acd1b75b178bc047c3caadcf1b4408eea373221a99b2990893"
+     "f7f98d620ddcbd718f95b7400f7dd0e505150718913cfa95fffb37cbffaab063"
      "615d8f3208b19161ada77e155beaca0678a35abb182ceae87e26660ecbca04d5"
      "9e9209fd17023af648e3aaf682255c29beddf5ceb04c3ce7cc883323c2b54901"
      "46433a4be67ff0f415175d0876ef9435d190f3aa57bb00670febd70ba0ba52e1"
@@ -17,11 +19,12 @@
      default))
  '(package-selected-packages
    '(bison-mode cape corfu eat evil evil-collection gruber-darker-theme
-                magit marginalia markdown-mode mixed-pitch ob-swift
-                obswift orderless org org-fragtog org-remoteimg ox-gfm
-                package-name pkg-name poet-theme rust-mode
-                solarized-theme svelte-mode swift-mode typescript-mode
-                uir-mode valign vertico vterm zig-mode))
+                lua-mode magit marginalia markdown-mode mixed-pitch
+                ob-swift obswift orderless org org-fragtog
+                org-remoteimg ox-gfm package-name pkg-name poet-theme
+                rust-mode solarized-theme svelte-mode swift-mode
+                typescript-mode uir-mode valign vertico
+                vscode-dark-plus-theme vterm zig-mode))
  '(package-vc-selected-packages
    '((uir-mode :url "https://github.com/paoloanzn/uir-highlight.git")))
  '(safe-local-variable-values
