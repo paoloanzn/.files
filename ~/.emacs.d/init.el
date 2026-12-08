@@ -658,6 +658,21 @@ git clone https://github.com/gaoDean/org-remoteimg.git \
        (format "https://claude.ai/new?q=%s"
                (url-hexify-string text))))))
 
+(defun google (prompt)
+  "Open a URL or a Google search in the default browser. Start INPUT with \"?\" to always search."
+  (interactive "sURL or search: ")
+  (let* ((selection (when (use-region-p)
+                      (buffer-substring-no-properties
+                       (region-beginning) (region-end))))
+         (text (string-trim (concat selection " " prompt))))
+    (navigate-to
+     (cond
+      ((string-match-p "\\`https?://" text) text)
+      ((string-match-p "\\`[^[:space:]]+\\.[a-z]+\\(/[^[:space:]]*\\)?\\'" text)
+       (concat "https://" text))
+      (t (format "https://www.google.com/search?q=%s"
+                 (url-hexify-string text)))))))
+
 ;; Keybinds remaps
 
 (keymap-global-set "M-k" 'kill-buffer)
