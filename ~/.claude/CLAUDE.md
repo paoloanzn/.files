@@ -38,3 +38,9 @@
 - Keep related code and data together in the same file, near their point of use.
 - Extract only when justified by actual reuse or clear ownership boundaries.
 - When you want to create a new file always ask to the user first.
+
+## Debugging
+
+- When something breaks after your change, assume your change caused it until a side-by-side comparison with the version before it proves otherwise.
+- Fix the cause, not the symptom. Never weaken a test, check or limit to make it pass unless I ask or approve.
+- Keep guesses and proven facts apart, and say which is which. Never stop at the first explanation that fits.
