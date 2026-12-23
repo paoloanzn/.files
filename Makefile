@@ -32,6 +32,9 @@ tmux: ~/.tmux.conf
 all += nvim
 nvim : ~/.config/nvim/init.lua
 
+all += zed
+zed : ~/.config/zed/settings.json
+
 all += claude
 claude : ~/.claude/CLAUDE.md
 
