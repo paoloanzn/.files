@@ -23,6 +23,7 @@ fi
 
 # Default user-installed binaries.
 export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/bin"
 
 # `bun`
 export BUN_INSTALL="$HOME/.bun"
