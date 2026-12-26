@@ -36,3 +36,15 @@
 - Extract only when justified by actual reuse or clear ownership boundaries.
 - When you want to create a new file always ask to the user first.
 
+### Project Layout
+
+- Unless I specify otherwise, organize projects by feature. If the language or framework has its own standard layout, follow that one instead but confirm with me you are going against these guidelines first. Otherwise stay quiet.
+- A feature is something the program does (`parsing/`, `type_inference/`, `register_allocation/`), not a technical layer or a kind of file.
+- Name each file after the specific job it does, so that its content is clear from the name alone: `constant_folding`, `dead_code_elimination`, not `optimizer`, `passes`.
+- Never use generic or ambiguous names for folders or files, such as `core`, `base`, `common`, `shared`, `utils`, `helpers`, `misc`, `state`. Put that code in the feature that owns it.
+- Never repeat the name of the parent folder in the file name: `register_allocation/spill_placement`, not `register_allocation/register_spilling`.
+- Prefer fewer files. Split a file only when it does more than one distinct job, not because it is long.
+- Keep variants of the same thing (platform, provider, etc.) in the feature they belong to, with a suffix: `instruction_selection_x64`, `instruction_selection_arm64`. Never duplicate the code they have in common.
+- When you want to create or reorganize folders, always show the full layout to the user first and wait for approval.
+
+
